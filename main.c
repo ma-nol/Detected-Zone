@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdbool.h>
 #include <stdlib.h>
+
 #include "tigr.h"
 
 #define w 900
@@ -49,9 +50,9 @@ void spawnPlane(Plane* p) {
       (p + i)->active = true;
       (p + i)->x = -50;
       (p + i)->y = 100 + rand() % (h - 200);
-      if(score<5){
+      if (score < 5) {
         (p + i)->speed = 1.5f + (rand() % nextSpeed);
-      }else if(score >= 5){
+      } else if (score >= 5) {
         nextSpeed++;
         (p + i)->speed = 1.5 + (rand() % nextSpeed);
         score = 0;
@@ -84,28 +85,28 @@ void drawPlane(Tigr* screen, Plane* p) {
     tigrLine(screen, p->x - 30, p->y, p->x - 40, p->y + 10, color);
   }
 }
-void spawnbullets(Bullet* bullets){
-    for(int i = 0; i < maxBullet; i++){
-        if(!bullets[i].active){
-            bullets[i].x = centerX;
-            bullets[i].y = centerY;
-            bullets[i].active = true;
-            float dx = mouseX - centerX;
-            float dy = mouseY - centerY;
-            float distance = sqrt(dx*dx + dy*dy);   
-            if (distance > 0) {
-                float bulletspeed = 9.0f;
-                bullets[i].moveX = (dx / distance) * bulletspeed;
-                bullets[i].moveY = (dy / distance) * bulletspeed;
-            }
-            shotcount--;
-            if(shotcount == 0){
-              overheated = true;
-              cooldown = 2.5f; 
-            }
-            break; 
-        }
+void spawnbullets(Bullet* bullets) {
+  for (int i = 0; i < maxBullet; i++) {
+    if (!bullets[i].active) {
+      bullets[i].x = centerX;
+      bullets[i].y = centerY;
+      bullets[i].active = true;
+      float dx = mouseX - centerX;
+      float dy = mouseY - centerY;
+      float distance = sqrt(dx * dx + dy * dy);
+      if (distance > 0) {
+        float bulletspeed = 9.0f;
+        bullets[i].moveX = (dx / distance) * bulletspeed;
+        bullets[i].moveY = (dy / distance) * bulletspeed;
+      }
+      shotcount--;
+      if (shotcount == 0) {
+        overheated = true;
+        cooldown = 2.5f;
+      }
+      break;
     }
+  }
 }
 
 void drawBullet(Tigr* screen, Bullet* bullets) {
@@ -143,14 +144,14 @@ void gameStatus(Tigr* screen, Plane* planes) {
   } else {
     tigrPrint(screen, tfont, 5, 60, tigrRGB(255, 0, 0), "Lives: 0");
     tigrPrint(screen, tfont, w / 2 - 25, h / 2 - 50, tigrRGB(255, 0, 0),
-    "GAME OVER");
+              "GAME OVER");
   }
   if (overheated) {
     tigrPrint(screen, tfont, 5, 80, tigrRGB(255, 165, 0),
-    "Overheated! Cooling down...");
+              "Overheated! Cooling down...");
   } else {
     tigrPrint(screen, tfont, 5, 80, tigrRGB(0, 255, 255), "Shots Remaining: %d",
-    shotcount);
+              shotcount);
   }
   tigrPrint(screen, tfont, 5, 100, tigrRGB(255, 165, 0), "Level: %d", level);
   if (cooldown > 0) {
@@ -180,6 +181,9 @@ int main() {
     tigrCircle(screen, centerX, centerY, radius / 2, tigrRGB(0, 100, 0));
     tigrFillCircle(screen, centerX, centerY, 8, tigrRGB(0, 255, 0));
     tigrMouse(screen, &mouseX, &mouseY, &mouseclick);
+    if (tigrKeyDown(screen, TK_ESCAPE)) {
+      break;
+    }
     angle += speed;
     float x = centerX + radius * cos(angle);
     float y = centerY + radius * sin(angle);
